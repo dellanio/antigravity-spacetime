@@ -1,35 +1,50 @@
 # Antigravity Spacetime
 
-A dark cosmic UI theme plugin for **Google Antigravity**, featuring a cyan-to-violet curved spacetime funnel, dual gravitational vortices, subtle gravitational-lensing starfield, and photorealistic asteroids slowly pulled into the central black hole in repeating waves.
+A dark theme for **Google Antigravity**. The two original 1344 × 756 wallpapers keep their embedded WebP backgrounds, four asteroid textures, cyan and violet vortices, and center crop.
 
-## Highlights
+## Motion
 
-- **Animated Home Wallpaper:** Polar curved spacetime grid, glowing central wormhole throat, cyan and violet vortices, twinkling starfield, and waves of asteroids drifting slowly into the core, getting absorbed, pausing briefly, and arriving again.
-- **Readable Chat Backdrop:** Darker, low-glare companion wallpaper with a quiet central reading column and slow peripheral motion so prose, tool logs, and code blocks stay sharp.
-- **High-Contrast Dark Palette:** Deep obsidian-navy surfaces (`#04070f` / `#101525`), starlight text (`#eef4ff`, **18.25:1** contrast), electric cyan primary accents (`#38e8ff`), and matched Prism syntax highlighting.
-- **Reduced Motion Ready:** Respects `prefers-reduced-motion: reduce` natively inside the SVG animations.
+- **Home** follows the original blue and violet streams with short moving highlights. A wave lights up the existing curved mesh on its way to the funnel. A luminance mask samples the painted lines and intersections.
+- **Asteroids** turn and shrink as they follow independent curved paths to the central opening. Each disappears behind the lip and re-enters from beyond the frame. The large foreground rock completes one pass through the scene in 60 seconds.
+- **Chat** keeps the quieter central column, both vortices at the top, slower debris and the original 0.8 wallpaper opacity.
+- **Reduced motion** pauses the SVG animation at staggered starting positions. Some image viewers only display a still frame. Narrow windows crop the sides with the original `xMidYMid slice` setting.
+
+The [desktop theme interface](https://antigravity.google/docs/themes/) loads palette, syntax colors and wallpaper images. The installed theme runs entirely through SVG and CSS. It has no access to messages, input events or processing state.
 
 ## Installation
 
-Clone this repository directly into your global Antigravity plugins directory:
-
-### Windows (PowerShell)
-
-```powershell
-git clone https://github.com/dellanio/antigravity-spacetime.git "$env:USERPROFILE\.gemini\config\plugins\antigravity-spacetime"
-```
-
-### macOS / Linux
-
-```bash
-git clone https://github.com/dellanio/antigravity-spacetime.git ~/.gemini/config/plugins/antigravity-spacetime
-```
+For a local package, extract `plugin.json`, `assets/`, `themes/` and `LICENSE` together inside a new `~/.gemini/config/plugins/antigravity-spacetime/` directory. Keep a backup of any existing customization.
 
 ### Applying the Theme
 
-1. Open **Plugins / Customizations** in Antigravity and make sure **Antigravity Spacetime** is enabled.
+1. Open **Plugins > Installed** in Antigravity App and make sure **Antigravity Spacetime** is enabled.
 2. Open the plugin page and click **Apply** under **Themes** (or select **Antigravity Spacetime** in **Settings > Appearance > Preset**).
 3. Open a **New chat** to see the animated Home wallpaper.
+4. Switch back to **Default** in **Settings > Appearance > Preset** to revert.
+
+## Local comparison
+
+From the repository root, start a loopback server.
+
+```sh
+python -m http.server 8765 --bind 127.0.0.1
+```
+
+Open [the preview](http://127.0.0.1:8765/preview/) and stop the server with Ctrl+C when finished.
+
+- **Tema SVG** displays the shipped wallpaper files at their configured opacity in a simulated layout. Switch between the welcome screen, conversation and long thread.
+- **WebGL experimental** keeps the same wallpaper and adds a transparent lighting layer that reacts to the pointer, typing and simulated processing in this page only. It uses the sample form's input event without reading or sending its contents. The layer pauses while idle or hidden. It dims for long threads and falls back to the native wallpaper when WebGL 2 is unavailable or motion is reduced.
+
+## Checks
+
+Run with Python, Playwright and its local Chromium browser. The checks read the assets, verify the embedded WebP hashes, sample each animated path over a complete cycle, load both wallpapers as external images and exercise the optional demo.
+
+```sh
+python tests/check.py
+agy plugin validate . --strict
+```
+
+The [plugin validator](https://antigravity.google/docs/build-plugins/) checks plugin discovery and metadata. The app determines the actual viewport and how much of the wallpaper sits behind controls.
 
 ## Palette
 
