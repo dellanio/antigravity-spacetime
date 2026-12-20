@@ -1,16 +1,28 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "antigravity-spacetime",
-  "displayName": "Antigravity Spacetime",
+  "displayName": "Spacetime",
   "version": "1.0.0",
-  "description": "Dark cosmic theme for Antigravity featuring a curved cyan-to-violet polar spacetime mesh, central black hole wormhole, secondary gravitational vortices, and animated asteroids slowly pulled into the center.",
+  "description": "Dark cosmic theme with a curved cyan-to-violet spacetime funnel, dual gravitational vortices, animated drifting asteroids, and high-contrast syntax colors.",
   "author": {
     "name": "Dellanio",
     "url": "https://github.com/dellanio"
   },
   "homepage": "https://github.com/dellanio/antigravity-spacetime",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/dellanio/antigravity-spacetime"
-  },
-  "logo": "assets/logo.svg"
+  "repository": "https://github.com/dellanio/antigravity-spacetime",
+  "license": "MIT",
+  "keywords": [
+    "theme",
+    "dark-theme",
+    "space",
+    "cosmic",
+    "animated",
+    "wallpaper"
+  ],
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "How do I apply the Spacetime theme and preview its wallpapers?",
+    "Explain the Spacetime color palette and syntax highlighting tokens",
+    "How do I revert back to the Default theme in Antigravity?"
+  ]
 }

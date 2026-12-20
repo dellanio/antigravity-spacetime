@@ -56,7 +56,7 @@ If you are an agent installing this theme for a user in **Google Antigravity**, 
    - *(Optional, if `agy` CLI is available)*: run `agy plugin validate "$DEST" --strict` (or `agy plugin validate $dest --strict` on PowerShell).
 4. **Do not hand-edit `~/.gemini/config/config.json`** and **do not try to switch the active theme programmatically**. Antigravity discovers and enables new theme plugins automatically from the plugins directory.
 5. **Guide the user to apply the theme:**
-   - Send them the direct plugin link `[Antigravity Spacetime](customization://antigravity-spacetime)` (keyed on the install directory name `antigravity-spacetime`) and instruct them to click **Apply** under **Themes** (or select **Antigravity Spacetime** under **Settings > Appearance > Preset**).
+   - Send them the direct plugin link `[Spacetime](customization://antigravity-spacetime)` (keyed on the install directory name `antigravity-spacetime`) and instruct them to click **Apply** under **Themes** (or select **Antigravity Spacetime** under **Settings > Appearance > Preset**).
    - Tell them to open a **New chat** to view the animated Home wallpaper, and note that if clicking the link shows *"No plugin found"* because the desktop UI cache has not caught up yet, refreshing the UI or restarting Antigravity will surface it.
 
 ### Manual Installation
@@ -74,7 +74,7 @@ Clone this repository into your global Antigravity plugins folder:
 
 ### Applying the Theme
 
-1. Open **Plugins > Installed** in Antigravity and make sure **Antigravity Spacetime** is enabled.
+1. Open **Plugins > Installed** in Antigravity and make sure **Spacetime** is enabled.
 2. Open the plugin page and click **Apply** under **Themes** (or select **Antigravity Spacetime** in **Settings > Appearance > Preset**).
 3. Open a **New chat** to see the animated Home wallpaper.
 4. Switch back to **Default** in **Settings > Appearance > Preset** at any time to revert.
