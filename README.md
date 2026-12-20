@@ -2,6 +2,8 @@
 
 A dark theme for **Google Antigravity**. The two original 1344 × 756 wallpapers keep their embedded WebP backgrounds, four asteroid textures, cyan and violet vortices, and center crop.
 
+![Antigravity Spacetime Preview](docs/preview.gif)
+
 ## Motion
 
 - **Home** follows the original blue and violet streams with short moving highlights. A wave lights up the existing curved mesh on its way to the funnel. A luminance mask samples the painted lines and intersections.
