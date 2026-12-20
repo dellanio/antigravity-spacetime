@@ -15,14 +15,69 @@ The [desktop theme interface](https://antigravity.google/docs/themes/) loads pal
 
 ## Installation
 
-For a local package, extract `plugin.json`, `assets/`, `themes/` and `LICENSE` together inside a new `~/.gemini/config/plugins/antigravity-spacetime/` directory. Keep a backup of any existing customization.
+### Install via Antigravity Agent (Recommended)
+
+Paste this prompt into Antigravity:
+
+```text
+Install the Antigravity Spacetime theme from https://github.com/dellanio/antigravity-spacetime following its README instructions.
+```
+
+### Instructions for AI Agents
+
+If you are an agent installing this theme for a user in **Google Antigravity**, follow these steps:
+
+1. **Choose the global Antigravity plugins directory** (the folder name **must** be `antigravity-spacetime`):
+   - **Windows (PowerShell):** `$env:USERPROFILE\.gemini\config\plugins\antigravity-spacetime`
+   - **macOS / Linux:** `~/.gemini/config/plugins/antigravity-spacetime`
+2. **Clone (or update) the repository** directly into that directory — no build step or dependencies are required:
+   - **Windows (PowerShell):**
+     ```powershell
+     $dest = "$env:USERPROFILE\.gemini\config\plugins\antigravity-spacetime"
+     if (Test-Path "$dest\.git") {
+       git -C $dest pull --ff-only
+     } else {
+       git clone https://github.com/dellanio/antigravity-spacetime.git $dest
+     }
+     ```
+   - **macOS / Linux:**
+     ```bash
+     DEST="$HOME/.gemini/config/plugins/antigravity-spacetime"
+     if [ -d "$DEST/.git" ]; then
+       git -C "$DEST" pull --ff-only
+     else
+       git clone https://github.com/dellanio/antigravity-spacetime.git "$DEST"
+     fi
+     ```
+3. **Verify the installed files** exist at the destination:
+   - `plugin.json`
+   - `themes/antigravity-spacetime.json`
+   - `assets/home-spacetime.svg`, `assets/chat-spacetime.svg`, `assets/logo.svg`
+   - *(Optional, if `agy` CLI is available)*: run `agy plugin validate "$DEST" --strict` (or `agy plugin validate $dest --strict` on PowerShell).
+4. **Do not hand-edit `~/.gemini/config/config.json`** and **do not try to switch the active theme programmatically**. Antigravity discovers and enables new theme plugins automatically from the plugins directory.
+5. **Guide the user to apply the theme:**
+   - Send them the direct plugin link `[Antigravity Spacetime](customization://antigravity-spacetime)` (keyed on the install directory name `antigravity-spacetime`) and instruct them to click **Apply** under **Themes** (or select **Antigravity Spacetime** under **Settings > Appearance > Preset**).
+   - Tell them to open a **New chat** to view the animated Home wallpaper, and note that if clicking the link shows *"No plugin found"* because the desktop UI cache has not caught up yet, refreshing the UI or restarting Antigravity will surface it.
+
+### Manual Installation
+
+Clone this repository into your global Antigravity plugins folder:
+
+- **Windows (PowerShell):**
+  ```powershell
+  git clone https://github.com/dellanio/antigravity-spacetime.git "$env:USERPROFILE\.gemini\config\plugins\antigravity-spacetime"
+  ```
+- **macOS / Linux:**
+  ```bash
+  git clone https://github.com/dellanio/antigravity-spacetime.git ~/.gemini/config/plugins/antigravity-spacetime
+  ```
 
 ### Applying the Theme
 
-1. Open **Plugins > Installed** in Antigravity App and make sure **Antigravity Spacetime** is enabled.
+1. Open **Plugins > Installed** in Antigravity and make sure **Antigravity Spacetime** is enabled.
 2. Open the plugin page and click **Apply** under **Themes** (or select **Antigravity Spacetime** in **Settings > Appearance > Preset**).
 3. Open a **New chat** to see the animated Home wallpaper.
-4. Switch back to **Default** in **Settings > Appearance > Preset** to revert.
+4. Switch back to **Default** in **Settings > Appearance > Preset** at any time to revert.
 
 ## Local comparison
 
