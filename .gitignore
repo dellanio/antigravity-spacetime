@@ -1,0 +1,52 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+secrets/
+credentials*
+service-account*.json
+
+# Build and artifacts
+build/
+dist/
+out/
+bin/
+obj/
+.build/
+*.exe
+*.dll
+*.pdb
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local data and caches
+*.log
+*.jsonl
+*.sqlite
+*.db
+.cache/
+tmp/
+
+# IDE and OS
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Screenshots and drafts
+screenshots/
+drafts/
+*.tmp
+*.bak
+!docs/preview.gif

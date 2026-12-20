@@ -92,9 +92,17 @@ Open [the preview](http://127.0.0.1:8765/preview/) and stop the server with Ctrl
 - **Tema SVG** displays the shipped wallpaper files at their configured opacity in a simulated layout. Switch between the welcome screen, conversation and long thread.
 - **WebGL experimental** keeps the same wallpaper and adds a transparent lighting layer that reacts to the pointer, typing and simulated processing in this page only. It uses the sample form's input event without reading or sending its contents. The layer pauses while idle or hidden. It dims for long threads and falls back to the native wallpaper when WebGL 2 is unavailable or motion is reduced.
 
-## Checks
+## Build and tests
 
-Run with Python, Playwright and its local Chromium browser. The checks read the assets, verify the embedded WebP hashes, sample each animated path over a complete cycle, load both wallpapers as external images and exercise the optional demo.
+No build step is required. Antigravity loads `plugin.json`, `themes/antigravity-spacetime.json`, and the SVG assets directly from the plugin directory.
+
+Run the manifest and SVG asset check with Python 3:
+
+```sh
+python -c "import json, pathlib, xml.etree.ElementTree as ET; m=json.loads(pathlib.Path('plugin.json').read_text()); t=json.loads(pathlib.Path('themes/antigravity-spacetime.json').read_text()); assert m['name']==t['id']; [ET.parse(w['src']) for w in t['wallpapers'].values()]; print('OK')"
+```
+
+If you have the optional local test suite (`tests/check.py`) with Python, Playwright, and Chromium, or the Antigravity CLI installed:
 
 ```sh
 python tests/check.py
@@ -102,6 +110,18 @@ agy plugin validate . --strict
 ```
 
 The [plugin validator](https://antigravity.google/docs/build-plugins/) checks plugin discovery and metadata. The app determines the actual viewport and how much of the wallpaper sits behind controls.
+
+## Limitations
+
+- Antigravity's desktop theme interface loads palette colors, syntax tokens, and wallpaper images only. The theme has no access to messages, input events, or processing state.
+- Narrow viewports crop the left and right edges of the 1344 × 756 wallpapers because `preserveAspectRatio="xMidYMid slice"` preserves aspect ratio without stretching.
+- Some standalone image viewers display only a still frame instead of running inline CSS animations inside the SVG files.
+- When Strong contrast mode is enabled in Antigravity, the app overlays a translucent veil over chat wallpapers to keep body text legible.
+- The experimental WebGL lighting layer runs only in the local comparison preview and is not injected into Antigravity.
+
+## Privacy and security
+
+This theme collects no personal data, writes nothing outside its own plugin folder, and makes no outbound network requests. See [PRIVACY.md](PRIVACY.md) for details and [SECURITY.md](SECURITY.md) to report a security issue privately.
 
 ## Palette
 
