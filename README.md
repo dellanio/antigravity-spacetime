@@ -4,6 +4,8 @@ A dark theme for **Google Antigravity**. The two original 1344 × 756 wallpapers
 
 ![Antigravity Spacetime Preview](docs/preview.gif)
 
+![The Antigravity interface with the theme: Home, a conversation and Plugins](docs/interface.gif)
+
 ## Motion
 
 - **Home** follows the original blue and violet streams with short moving highlights. The light speeds up as it falls in. A wave lights up the existing curved mesh on its way to the funnel, using ridges baked from the painted lines and intersections.
